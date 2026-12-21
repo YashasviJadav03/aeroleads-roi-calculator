@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>B2B Prospecting ROI Calculator | Free Lead-Generation Tool by AeroLeads</title>
+  <meta
+    name="description"
+    content="Calculate monthly time savings, net savings, ROI, and cost per usable contact for your B2B prospecting workflow. Free interactive ROI calculator by AeroLeads."
+  />
+  <meta
+    name="keywords"
+    content="B2B prospecting ROI calculator, lead generation ROI, sales prospecting cost calculator, cost per usable contact, AeroLeads"
+  />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://aeroleads.com/tools/b2b-prospecting-roi-calculator" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="B2B Prospecting ROI Calculator | AeroLeads" />
+  <meta
+    property="og:description"
+    content="Estimate your team's monthly time savings, net savings, ROI, and cost per usable contact with transparent prospecting formulas."
+  />
+  <meta property="og:url" content="https://aeroleads.com/tools/b2b-prospecting-roi-calculator" />
+  <meta property="og:site_name" content="AeroLeads" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="B2B Prospecting ROI Calculator | AeroLeads" />
+  <meta
+    name="twitter:description"
+    content="Model your B2B prospecting time savings, net savings, ROI, and cost per usable contact."
+  />
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "AeroLeads B2B Prospecting ROI Calculator",
+          "url": "https://aeroleads.com/tools/b2b-prospecting-roi-calculator",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "All",
+          "description": "Free interactive calculator to estimate monthly time savings, net savings, ROI, and cost per usable contact for B2B sales prospecting workflows.",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "AeroLeads",
+            "url": "https://aeroleads.com"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How is B2B prospecting ROI calculated?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "ROI is calculated as (Net Monthly Savings / Monthly Subscription Cost) * 100, where Net Monthly Savings equals Gross Labor Savings minus Monthly Subscription Cost. If the subscription cost is $0, ROI is reported as Unlimited (no subscription cost) when net savings are positive."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What does contact usability rate mean?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Contact usability rate is the percentage of researched prospects that result in valid, reachable, ICP-qualified contacts. Dividing total monthly automated cost by usable contacts gives your effective cost per usable contact."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can prospecting automation result in negative savings?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. If monthly subscription costs exceed labor savings, or if automated research time per prospect is greater than or equal to manual research time, net monthly savings and ROI will be negative."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  </script>
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to calculator</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a
+        href="https://aeroleads.com/?utm_source=roi_calculator&utm_medium=free_tool&utm_campaign=b2b_prospecting_roi&utm_content=header_logo"
+        class="brand"
+        aria-label="AeroLeads Home"
+      >
+        <span class="brand-mark" aria-hidden="true">AL</span>
+        <span class="brand-text">AeroLeads <span class="brand-tag">Free Tool</span></span>
+      </a>
+      <nav aria-label="Primary navigation" class="header-nav">
+        <a href="#methodology">Methodology</a>
+        <a href="#faq">FAQ</a>
+        <a
+          id="header-cta"
+          class="btn btn-sm btn-outline"
+          href="https://aeroleads.com/?utm_source=roi_calculator&utm_medium=free_tool&utm_campaign=b2b_prospecting_roi&utm_content=header_cta"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Try AeroLeads
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container main-content">
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="eyebrow">B2B Sales &amp; RevOps Planning</p>
+      <h1 id="hero-title">B2B Prospecting ROI Calculator</h1>
+      <p class="hero-subtitle">
+        Model the impact of prospecting automation on your team&rsquo;s monthly hours, labor costs,
+        and effective cost per usable contact. Adjust every input to match your workflow.
+      </p>
+      <p class="disclaimer-banner" role="note">
+        <strong>Note:</strong> Pre-filled values are illustrative examples only &mdash; enter your
+        actual team metrics and tool pricing for an accurate estimate.
+      </p>
+    </section>
+
+    <section class="calculator-grid" aria-label="Prospecting ROI Calculator">
+      <!-- Left Column: Accessible Inputs -->
+      <div class="card inputs-card">
+        <div class="card-header">
+          <h2>Workflow &amp; Cost Inputs</h2>
+          <button type="button" id="reset-btn" class="btn-link">Reset to example</button>
+        </div>
+
+        <form id="roi-form" novalidate>
+          <!-- 1. Prospecting Volume -->
+          <div class="form-field">
+            <div class="label-row">
+              <label for="prospectingVolume">Monthly prospecting volume</label>
+              <span class="unit-pill">prospects / mo</span>
+            </div>
+            <div class="input-pair">
+              <input
+                type="number"
+                id="prospectingVolume"
+                name="prospectingVolume"
+                min="0"
+                max="1000000"
+                step="10"
+                value="500"
+                inputmode="numeric"
+                aria-describedby="prospectingVolume-help prospectingVolume-error"
+              />
+              <input
+                type="range"
+                id="prospectingVolumeRange"
+                min="0"
+                max="5000"
+                step="50"
+                value="500"
+                aria-label="Monthly prospecting volume slider"
+              />
+            </div>
+            <p id="prospectingVolume-help" class="help-text">
+              Total prospects your team researches per month.
+            </p>
+            <p id="prospectingVolume-error" class="error-text" role="alert" aria-live="polite"></p>
+          </div>
+
+          <!-- 2. Manual Research Time -->
+          <div class="form-field">
+            <div class="label-row">
+              <label for="manualTimeMinutes">Manual research time per prospect</label>
+              <span class="unit-pill">minutes</span>
+            </div>
+            <div class="input-pair">
+              <input
+                type="number"
+                id="manualTimeMinutes"
+                name="manualTimeMinutes"
+                min="0"
+                max="480"
+                step="0.5"
+                value="12"
+                inputmode="decimal"
+                aria-describedby="manualTimeMinutes-help manualTimeMinutes-error"
+              />
+              <input
+                type="range"
+                id="manualTimeMinutesRange"
+                min="0"
+                max="60"
+                step="0.5"
+                value="12"
+                aria-label="Manual research time per prospect slider"
+              />
+            </div>
+            <p id="manualTimeMinutes-help" class="help-text">
+              Time spent finding, verifying, and logging one prospect manually.
+            </p>
+            <p id="manualTimeMinutes-error" class="error-text" role="alert" aria-live="polite"></p>
+          </div>
+
+          <!-- 3. Automation Time -->
+          <div class="form-field">
+            <div class="label-row">
+              <label for="automationTimeMinutes">Automated research time per prospect</label>
+              <span class="unit-pill">minutes</span>
+            </div>
+            <div class="input-pair">
+              <input
+                type="number"
+                id="automationTimeMinutes"
+                name="automationTimeMinutes"
+                min="0"
+                max="480"
+                step="0.5"
+                value="2"
+                inputmode="decimal"
+                aria-describedby="automationTimeMinutes-help automationTimeMinutes-error"
+              />
+              <input
+                type="range"
+                id="automationTimeMinutesRange"
+                min="0"
+                max="60"
+                step="0.5"
+                value="2"
+                aria-label="Automated research time per prospect slider"
+              />
+            </div>
+            <p id="automationTimeMinutes-help" class="help-text">
+              Time per prospect with automation, including review and CRM export.
+            </p>
+            <p id="automationTimeMinutes-error" class="error-text" role="alert" aria-live="polite"></p>
+          </div>
+
+          <!-- 4. Hourly Employee Cost -->
+          <div class="form-field">
+            <div class="label-row">
+              <label for="hourlyCost">Hourly employee cost</label>
+              <span class="unit-pill">USD / hr</span>
+            </div>
+            <div class="input-pair">
+              <input
+                type="number"
+                id="hourlyCost"
+                name="hourlyCost"
+                min="0"
+                max="1000"
+                step="1"
+                value="35"
+                inputmode="decimal"
+                aria-describedby="hourlyCost-help hourlyCost-error"
+              />
+              <input
+                type="range"
+                id="hourlyCostRange"
+                min="0"
+                max="200"
+                step="1"
+                value="35"
+                aria-label="Hourly employee cost slider"
+              />
+            </div>
+            <p id="hourlyCost-help" class="help-text">
+              Fully-loaded hourly rate (salary + benefits) for the rep or researcher.
+            </p>
+            <p id="hourlyCost-error" class="error-text" role="alert" aria-live="polite"></p>
+          </div>
+
+          <!-- 5. Subscription Cost -->
+          <div class="form-field">
+            <div class="label-row">
+              <label for="subscriptionCost">Monthly subscription cost</label>
+              <span class="unit-pill">USD / mo</span>
+            </div>
+            <div class="input-pair">
+              <input
+                type="number"
+                id="subscriptionCost"
+                name="subscriptionCost"
+                min="0"
+                max="100000"
+                step="1"
+                value="49"
+                inputmode="decimal"
+                aria-describedby="subscriptionCost-help subscriptionCost-error"
+              />
+              <input
+                type="range"
+                id="subscriptionCostRange"
+                min="0"
+                max="1000"
+                step="5"
+                value="49"
+                aria-label="Monthly subscription cost slider"
+              />
+            </div>
+            <p id="subscriptionCost-help" class="help-text">
+              Enter your planned monthly software cost (enter 0 to model a free tier).
+            </p>
+            <p id="subscriptionCost-error" class="error-text" role="alert" aria-live="polite"></p>
+          </div>
+
+          <!-- 6. Contact Usability Rate -->
+          <div class="form-field">
+            <div class="label-row">
+              <label for="usabilityRate">Contact usability rate</label>
+              <span class="unit-pill">%</span>
+            </div>
+            <div class="input-pair">
+              <input
+                type="number"
+                id="usabilityRate"
+                name="usabilityRate"
+                min="0"
+                max="100"
+                step="1"
+                value="85"
+                inputmode="decimal"
+                aria-describedby="usabilityRate-help usabilityRate-error"
+              />
+              <input
+                type="range"
+                id="usabilityRateRange"
+                min="0"
+                max="100"
+                step="1"
+                value="85"
+                aria-label="Contact usability rate slider"
+              />
+            </div>
+            <p id="usabilityRate-help" class="help-text">
+              Share of researched contacts that are valid, reachable, and fit your ICP.
+            </p>
+            <p id="usabilityRate-error" class="error-text" role="alert" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+
+      <!-- Right Column: Live Results & CTA -->
+      <div class="results-column">
+        <section
+          class="card results-card"
+          aria-labelledby="results-heading"
+          aria-live="polite"
+          aria-atomic="false"
+        >
+          <div class="card-header">
+            <h2 id="results-heading">Estimated Monthly Impact</h2>
+            <button type="button" id="copy-link-btn" class="btn-link">Copy shareable link</button>
+          </div>
+
+          <div id="status-alert" class="status-alert" hidden role="status"></div>
+
+          <div class="kpi-grid">
+            <article class="kpi-card" id="kpi-time">
+              <p class="kpi-label">Monthly Time Savings</p>
+              <p class="kpi-value" id="out-time-savings">83.3 hrs</p>
+              <p class="kpi-sub" id="out-time-sub">100.0 hrs manual &rarr; 16.7 hrs automated</p>
+            </article>
+
+            <article class="kpi-card" id="kpi-net">
+              <p class="kpi-label">Net Monthly Savings</p>
+              <p class="kpi-value" id="out-net-savings">$2,867.67</p>
+              <p class="kpi-sub" id="out-annual-savings">$34,412.00 / year projected</p>
+            </article>
+
+            <article class="kpi-card" id="kpi-roi">
+              <p class="kpi-label">Monthly ROI</p>
+              <p class="kpi-value" id="out-roi">5,852%</p>
+              <p class="kpi-sub" id="out-roi-sub">Net savings &divide; subscription cost</p>
+            </article>
+
+            <article class="kpi-card" id="kpi-cpu">
+              <p class="kpi-label">Cost per Usable Contact</p>
+              <p class="kpi-value" id="out-cost-per-usable">$1.49</p>
+              <p class="kpi-sub" id="out-cpu-sub">vs. $8.24 manual (425 usable contacts)</p>
+            </article>
+          </div>
+
+          <!-- Visual Comparison -->
+          <div class="comparison-block" aria-label="Manual versus automated monthly cost comparison">
+            <h3>Monthly Cost Comparison</h3>
+            <div class="bar-row">
+              <div class="bar-meta">
+                <span>Manual labor cost</span>
+                <strong id="out-manual-cost">$3,500.00</strong>
+              </div>
+              <div class="bar-track" aria-hidden="true">
+                <div class="bar-fill bar-manual" id="bar-manual" style="width: 100%"></div>
+              </div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-meta">
+                <span>Automated total cost (labor + subscription)</span>
+                <strong id="out-auto-cost">$632.33</strong>
+              </div>
+              <div class="bar-track" aria-hidden="true">
+                <div class="bar-fill bar-auto" id="bar-auto" style="width: 18%"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Lead-Gen CTA Card with UTM Tracking -->
+        <aside class="card cta-card" aria-labelledby="cta-heading">
+          <div class="cta-content">
+            <h2 id="cta-heading">Ready to streamline your B2B prospecting?</h2>
+            <p>
+              See how AeroLeads helps sales and recruiting teams find verified business emails and
+              phone numbers directly from LinkedIn and company websites.
+            </p>
+          </div>
+          <div class="cta-actions">
+            <a
+              id="primary-cta"
+              class="btn btn-primary"
+              href="https://aeroleads.com/signup?utm_source=roi_calculator&utm_medium=free_tool&utm_campaign=b2b_prospecting_roi&utm_content=primary_cta"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Start Free with AeroLeads
+            </a>
+            <a
+              id="secondary-cta"
+              class="btn btn-secondary"
+              href="https://aeroleads.com/pricing?utm_source=roi_calculator&utm_medium=free_tool&utm_campaign=b2b_prospecting_roi&utm_content=view_pricing"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View Plans &amp; Pricing
+            </a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Calculation Methodology -->
+    <section id="methodology" class="card methodology-section" aria-labelledby="methodology-heading">
+      <h2 id="methodology-heading">Calculation Methodology</h2>
+      <p class="section-intro">
+        Every metric above is computed transparently from your inputs. Below are the exact formulas
+        and your live intermediate values.
+      </p>
+      <div class="formula-grid">
+        <div class="formula-item">
+          <h3>1. Monthly Time Savings</h3>
+          <code>Time Savings (hrs) = (Volume &times; (Manual min &minus; Automated min)) &divide; 60</code>
+          <p class="formula-trace" id="trace-time"></p>
+        </div>
+        <div class="formula-item">
+          <h3>2. Net Monthly Savings</h3>
+          <code>Net Savings ($) = (Time Savings &times; Hourly Cost) &minus; Subscription Cost</code>
+          <p class="formula-trace" id="trace-net"></p>
+        </div>
+        <div class="formula-item">
+          <h3>3. Return on Investment (ROI)</h3>
+          <code>ROI (%) = (Net Savings &divide; Subscription Cost) &times; 100</code>
+          <p class="formula-trace" id="trace-roi"></p>
+        </div>
+        <div class="formula-item">
+          <h3>4. Cost per Usable Contact</h3>
+          <code>Cost / Usable = ((Automated hrs &times; Hourly Cost) + Subscription) &divide; (Volume &times; Usability %)</code>
+          <p class="formula-trace" id="trace-cpu"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="card faq-section" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details open>
+          <summary>What happens when the monthly subscription cost is $0?</summary>
+          <p>
+            ROI divides net savings by subscription cost. When subscription cost is $0, division by
+            zero is avoided: if net savings are positive, ROI is displayed as
+            <em>Unlimited (No sub cost)</em>; if net savings are negative, it is marked as
+            <em>Negative (No sub cost)</em>.
+          </p>
+        </details>
+        <details>
+          <summary>Why can net savings or time savings be negative?</summary>
+          <p>
+            If your software subscription costs more than the value of the labor hours saved, or if
+            the automated workflow takes longer per prospect than your manual process, net savings
+            will be negative. The calculator surfaces this honestly so you can identify break-even
+            volume.
+          </p>
+        </details>
+        <details>
+          <summary>How does contact usability rate affect the results?</summary>
+          <p>
+            Not every researched prospect becomes a usable outreach contact. By factoring in your
+            usability rate (valid email/phone and ICP match), the calculator divides total monthly
+            cost by <em>usable</em> contacts rather than raw volume.
+          </p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>
+        Built as a free B2B prospecting planning tool for
+        <a
+          href="https://aeroleads.com/?utm_source=roi_calculator&utm_medium=free_tool&utm_campaign=b2b_prospecting_roi&utm_content=footer_link"
+          target="_blank"
+          rel="noopener noreferrer"
+        >AeroLeads</a>.
+      </p>
+      <p class="footer-note">
+        Estimates are based solely on user-supplied inputs and illustrative defaults.
+      </p>
+    </div>
+  </footer>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

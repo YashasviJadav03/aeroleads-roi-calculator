@@ -1,0 +1,11 @@
+{
+  "name": "aeroleads-prospecting-roi-calculator",
+  "version": "1.0.0",
+  "description": "Responsive B2B Prospecting ROI Calculator lead-generation tool for AeroLeads.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "serve": "npx --yes serve ."
+  },
+  "license": "MIT"
+}
